@@ -617,6 +617,20 @@ a { color: inherit; }
 @media (max-width: 899px) { .faq__grid { grid-template-columns: 1fr; } .qa__a { padding-right: 0; } }
 
 /* ==========================================================================
+   Free tools (cards on the home page and at the foot of each tool)
+   ========================================================================== */
+.tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 24px); }
+.toolcard { display: flex; flex-direction: column; padding: clamp(24px, 2.6vw, 36px); border-radius: 28px; background: var(--mist); color: var(--ink); text-decoration: none; transition: background-color 0.2s; }
+.toolcard:hover { background: #E8ECF0; }
+.toolcard svg { width: 100%; height: 72px; margin-bottom: 28px; }
+.toolcard b { font-family: var(--font-display); font-weight: 700; font-size: 1.375rem; letter-spacing: -0.02em; line-height: 1.2; }
+.toolcard > span { margin: 8px 0 20px; color: var(--ink-2); }
+.toolcard > i { margin-top: auto; font-style: normal; font-weight: 600; color: var(--link); }
+.tools--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 899px) { .tools { grid-template-columns: 1fr; } }
+@media (max-width: 599px) { .tools--two { grid-template-columns: 1fr; } }
+
+/* ==========================================================================
    Closing call to action
    ========================================================================== */
 .cta { position: relative; isolation: isolate; overflow: clip; text-align: center; padding-block: clamp(120px, 15vw, 210px);
@@ -636,7 +650,7 @@ a { color: inherit; }
    Footer
    ========================================================================== */
 .footer { background: #060C10; color: var(--fog); padding: clamp(64px, 8vw, 96px) 0 calc(36px + env(safe-area-inset-bottom, 0px)); font-size: 0.9375rem; }
-.footer__top { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(4, minmax(0, 1fr)); gap: 40px; }
+.footer__top { display: grid; grid-template-columns: minmax(0, 1.4fr) repeat(5, minmax(0, 1fr)); gap: 40px clamp(20px, 2.6vw, 40px); }
 .footer__brand .brand { color: var(--on-night); }
 .footer__brand p { margin: 14px 0 22px; max-width: 26ch; }
 .footer__brand .badge img { height: 44px; }
