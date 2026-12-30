@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>One Rep Max Calculator (lb and kg) | Lift Tracker</title>
+<meta name="description" content="Enter a weight and the reps you did to estimate your one rep max for bench, squat or deadlift, with training weights from 60 to 100 percent. Free, no sign up.">
+<link rel="canonical" href="https://lifttracker.ca/one-rep-max-calculator/">
+<meta name="apple-itunes-app" content="app-id=6761788196">
+<meta name="theme-color" content="#0A1218">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/icons/icon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lift Tracker">
+<meta property="og:locale" content="en_CA">
+<meta property="og:url" content="https://lifttracker.ca/one-rep-max-calculator/">
+<meta property="og:title" content="What is your one rep max?">
+<meta property="og:description" content="Enter a weight and the reps you did to estimate your one rep max for bench, squat or deadlift, with training weights from 60 to 100 percent. Free, no sign up.">
+<meta property="og:image" content="https://lifttracker.ca/assets/img/og-one-rep-max-calculator.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@LiftTrackerApp">
+<link rel="preload" href="/assets/fonts/nunito-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/tools.css">
+<script>document.documentElement.classList.add('js');</script>
+<script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/tools.js" defer></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Lift Tracker",
+      "item": "https://lifttracker.ca/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "One rep max calculator",
+      "item": "https://lifttracker.ca/one-rep-max-calculator/"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- =======================================================================
+     Header (shared: keep in sync with the other pages)
+     ======================================================================= -->
+<header class="nav" data-theme="dark">
+  <div class="nav__inner">
+    <a class="brand" href="/" aria-label="Lift Tracker home">
+      <picture><source type="image/webp" srcset="/assets/img/icon-dark-64.webp"><img src="/assets/img/icon-dark-64.png" width="30" height="30" alt=""></picture>
+      <span>Lift Tracker</span>
+    </a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="/#gym">Features</a>
+      <a href="/#library">Exercises</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/#tools">Free tools</a>
+      <a href="/#faq">FAQ</a>
+      <a href="/support.html">Support</a>
+    </nav>
+    <a class="btn btn--sm" href="https://apps.apple.com/ca/app/lift-tracker-gym-workout-log/id6761788196">Download</a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button>
+  </div>
+  <div class="menu" id="menu">
+    <nav aria-label="Mobile">
+      <a class="menu__link" href="/#gym" style="--i:0">Features</a>
+      <a class="menu__link" href="/#library" style="--i:1">Exercises</a>
+      <a class="menu__link" href="/#pricing" style="--i:2">Pricing</a>
+      <a class="menu__link" href="/#tools" style="--i:3">Free tools</a>
+      <a class="menu__link" href="/#faq" style="--i:4">FAQ</a>
+      <a class="menu__link" href="/support.html" style="--i:5">Support</a>
+    </nav>
+    <div class="menu__foot">
+      <a class="badge" href="https://apps.apple.com/ca/app/lift-tracker-gym-workout-log/id6761788196"><img src="/assets/img/app-store-badge-white.svg" width="150" height="50" alt="Download on the App Store"></a>
+      <p>Free for 14 days. iPhone with iOS 26 or later.</p>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero tool-hero" data-nav="dark" aria-labelledby="page-title">
+    <div class="wrap">
+      <h1 class="h1 h1--page" id="page-title">One rep max calculator</h1>
+      <p class="lead">Use a hard set you already did on bench, squat, deadlift or any other lift. No max attempt needed.</p>
+      <form class="tool" id="orm-tool" autocomplete="off">
+        <div class="tool__in">
+          <div><label class="flabel" for="w">Weight you lifted</label><div class="numbox"><button type="button" data-step="-1" data-for="#w" aria-label="Less">−</button><div class="numbox__mid"><input id="w" type="number" inputmode="decimal" min="0" max="1200" step="any" value="205"><span data-unit>lb</span></div><button type="button" data-step="1" data-for="#w" aria-label="More">+</button></div></div>
+          <div><label class="flabel" for="r">Reps you did (1 to 12)</label><div class="numbox"><button type="button" data-step="-1" data-for="#r" aria-label="Less">−</button><div class="numbox__mid"><input id="r" type="number" inputmode="decimal" min="1" max="12" step="any" value="5" class="w-reps"><span>reps</span></div><button type="button" data-step="1" data-for="#r" aria-label="More">+</button></div></div>
+          <fieldset><legend>Units</legend><div class="opts"><label class="opt"><input type="radio" name="unit" value="lb" checked><span>lb</span></label><label class="opt"><input type="radio" name="unit" value="kg"><span>kg</span></label></div></fieldset>
+        </div>
+        <div class="tool__out">
+          <div aria-live="polite" aria-atomic="true">
+            <p class="answer__label">Estimated one rep max</p>
+            <p class="answer"><span data-max>239 lb</span><small data-other>108 kg</small></p>
+          </div>
+          <p class="answer__note">This is an estimate. It's most useful for watching a lift trend up over months, using sets of 10 reps or fewer.</p>
+          <div class="tool__act"><button class="btn btn--ink" type="button" data-share>Copy link to this result</button></div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="page-body day" data-nav="light">
+    <div class="wrap wrap--narrow tool-body">
+      <div class="sgroup">
+        <h2>Your training weights</h2>
+        <p>Based on the max above and rounded to weights you can load. Tap one to see the plates.</p>
+        <table class="tbl"><thead><tr><th scope="col">Of your max</th><th scope="col">Weight</th><th scope="col">Reps you could expect</th></tr></thead><tbody data-pct><tr><th scope="row">100%</th><td><a href="/plate-calculator/?w=240&amp;u=lb">240 lb</a></td><td>1</td></tr><tr><th scope="row">95%</th><td><a href="/plate-calculator/?w=225&amp;u=lb">225 lb</a></td><td>2</td></tr><tr><th scope="row">90%</th><td><a href="/plate-calculator/?w=215&amp;u=lb">215 lb</a></td><td>3</td></tr><tr><th scope="row">85%</th><td><a href="/plate-calculator/?w=205&amp;u=lb">205 lb</a></td><td>5</td></tr><tr><th scope="row">80%</th><td><a href="/plate-calculator/?w=190&amp;u=lb">190 lb</a></td><td>8</td></tr><tr><th scope="row">75%</th><td><a href="/plate-calculator/?w=180&amp;u=lb">180 lb</a></td><td>10</td></tr><tr><th scope="row">70%</th><td><a href="/plate-calculator/?w=165&amp;u=lb">165 lb</a></td><td>13</td></tr><tr><th scope="row">65%</th><td><a href="/plate-calculator/?w=155&amp;u=lb">155 lb</a></td><td>16</td></tr><tr><th scope="row">60%</th><td><a href="/plate-calculator/?w=145&amp;u=lb">145 lb</a></td><td>20</td></tr></tbody></table>
+      </div>
+      <div class="sgroup">
+        <h2>How the estimate works</h2>
+        <p>This uses the Epley formula, the same one Lift Tracker uses: weight × (1 + reps ÷ 30).</p>
+        <p>For 205 lb and 5 reps, that's 205 × 1.167, or about 239 lb.</p>
+      </div>
+      <div class="contact getapp">
+        <div>
+          <h2>Your Big 3, tracked for you.</h2>
+          <p>Log your bench, squat and deadlift in Lift Tracker and it keeps the estimate, the date and every PR along the way.</p>
+        </div>
+        <div class="getapp__get">
+          <a class="badge" href="https://apps.apple.com/ca/app/lift-tracker-gym-workout-log/id6761788196"><img src="/assets/img/app-store-badge-white.svg" width="150" height="50" alt="Download Lift Tracker on the App Store"></a>
+          <div class="qr"><img class="qr__code" src="/assets/img/qr-app-store.svg" width="96" height="96" alt="QR code that opens Lift Tracker on the App Store"><p>Scan with your iPhone camera.</p></div>
+        </div>
+        <p class="fine">Free for 14 days, then $3.99 a month or $39.99 a year (CAD). iPhone with iOS 26 or later.</p>
+      </div>
+      <div class="sgroup">
+        <h2>Good to know</h2>
+        <div class="faq__list">
+          <details class="qa"><summary>How accurate is a one rep max estimate?<i aria-hidden="true"></i></summary><div class="qa__a"><p>Closest with heavy sets of about 2 to 6 reps, and looser as the reps climb. It also varies by person and by lift. Use it as a guide, not a promise.</p></div></details>
+          <details class="qa"><summary>Should I test my real max?<i aria-hidden="true"></i></summary><div class="qa__a"><p>Most people never need to. If you want to, work up slowly over several sets, use a rack with safety arms and have a spotter. If you're new to lifting, spend a few months on technique first.</p></div></details>
+          <details class="qa"><summary>Which percentage should I train at?<i aria-hidden="true"></i></summary><div class="qa__a"><p>Heavier weights, around 80 percent and up, suit strength. For building muscle a wide range works, as long as your sets are challenging.</p></div></details>
+          <details class="qa"><summary>Why do other calculators give a different number?<i aria-hidden="true"></i></summary><div class="qa__a"><p>They use other formulas. Epley, Brzycki and Lombardi agree closely on low reps and drift apart on high reps. Pick one and stay with it, so you're always comparing like with like.</p></div></details>
+        </div>
+      </div>
+      <div class="sgroup">
+        <h2>More free tools</h2>
+        <div class="tools tools--two">
+      <a class="toolcard" href="/plate-calculator/"><svg viewBox="0 0 220 72" aria-hidden="true" preserveAspectRatio="xMinYMid meet"><rect y="31" width="220" height="10" rx="3" fill="#A9B5BF"/><rect x="36" y="22" width="8" height="28" rx="3" fill="#7D8B97"/><rect x="48" y="0" width="18" height="72" rx="5" fill="#1F5FA8"/><rect x="69" y="0" width="18" height="72" rx="5" fill="#1F5FA8"/><rect x="90" y="10" width="16" height="52" rx="5" fill="#2B8A4B"/><rect x="109" y="20" width="13" height="32" rx="4" fill="#56636E"/></svg><b>Plate calculator</b><span>See exactly which plates go on each side, in lb or kg.</span><i>Load the bar</i></a>
+      <a class="toolcard" href="/beginner-gym-routine/"><svg viewBox="0 0 220 72" aria-hidden="true" preserveAspectRatio="xMinYMid meet"><rect x="0" width="24" y="18" height="36" rx="8" fill="#3D6586"/><text x="12" y="42" text-anchor="middle" font-size="16" font-weight="700" fill="#fff" font-family="ui-rounded, Nunito Variable, sans-serif">A</text><rect x="30" width="24" y="18" height="36" rx="8" fill="#D8DEE4"/><rect x="60" width="24" y="18" height="36" rx="8" fill="#142B3C"/><text x="72" y="42" text-anchor="middle" font-size="16" font-weight="700" fill="#fff" font-family="ui-rounded, Nunito Variable, sans-serif">B</text><rect x="90" width="24" y="18" height="36" rx="8" fill="#D8DEE4"/><rect x="120" width="24" y="18" height="36" rx="8" fill="#3D6586"/><text x="132" y="42" text-anchor="middle" font-size="16" font-weight="700" fill="#fff" font-family="ui-rounded, Nunito Variable, sans-serif">A</text><rect x="150" width="24" y="18" height="36" rx="8" fill="#D8DEE4"/><rect x="180" width="24" y="18" height="36" rx="8" fill="#D8DEE4"/></svg><b>Beginner gym routine</b><span>Two simple full body workouts, plus a log sheet you can print.</span><i>Get the routine</i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- =======================================================================
+     Footer (shared: keep in sync with the other pages)
+     ======================================================================= -->
+<footer class="footer" data-nav="dark">
+  <div class="wrap">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a class="brand" href="/"><picture><source type="image/webp" srcset="/assets/img/icon-dark-64.webp"><img src="/assets/img/icon-dark-64.png" width="30" height="30" alt=""></picture><span>Lift Tracker</span></a>
+        <p>Simple lifting. Serious results.</p>
+        <a class="badge" href="https://apps.apple.com/ca/app/lift-tracker-gym-workout-log/id6761788196"><img src="/assets/img/app-store-badge-white.svg" width="132" height="44" alt="Download on the App Store"></a>
+      </div>
+      <nav aria-labelledby="f-product"><h2 id="f-product">Product</h2><ul><li><a href="/#gym">Features</a></li><li><a href="/#library">Exercise library</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/#faq">FAQ</a></li></ul></nav>
+      <nav aria-labelledby="f-tools"><h2 id="f-tools">Free tools</h2><ul><li><a href="/plate-calculator/">Plate calculator</a></li><li><a href="/one-rep-max-calculator/">One rep max calculator</a></li><li><a href="/beginner-gym-routine/">Beginner gym routine</a></li></ul></nav>
+      <nav aria-labelledby="f-help"><h2 id="f-help">Help</h2><ul><li><a href="/support.html">Support</a></li><li><a href="mailto:hello@lifttracker.ca">hello@lifttracker.ca</a></li></ul></nav>
+      <nav aria-labelledby="f-legal"><h2 id="f-legal">Legal</h2><ul><li><a href="/privacy.html">Privacy Policy</a></li><li><a href="/terms.html">Terms of Use</a></li></ul></nav>
+      <nav aria-labelledby="f-follow" class="footer__social"><h2 id="f-follow">Follow</h2><ul>
+        <li><a href="https://instagram.com/LiftTrackerApp" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a></li>
+        <li><a href="https://x.com/LiftTrackerApp" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg>X</a></li>
+      </ul></nav>
+    </div>
+    <div class="footer__bottom">
+      <p>© 2026 Seth Technologies</p>
+      <p>Made in Ontario, Canada</p>
+      <p class="footer__legal">Apple, the Apple logo and iPhone are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

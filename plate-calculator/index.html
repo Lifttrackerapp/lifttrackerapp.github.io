@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Barbell Plate Calculator (lb and kg) | Lift Tracker</title>
+<meta name="description" content="Type in a weight and see which plates go on each side of the bar, in pounds or kilograms. Turn off the plates your gym is missing. Free, no sign up.">
+<link rel="canonical" href="https://lifttracker.ca/plate-calculator/">
+<meta name="apple-itunes-app" content="app-id=6761788196">
+<meta name="theme-color" content="#0A1218">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/icons/icon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lift Tracker">
+<meta property="og:locale" content="en_CA">
+<meta property="og:url" content="https://lifttracker.ca/plate-calculator/">
+<meta property="og:title" content="Which plates go on the bar?">
+<meta property="og:description" content="Type in a weight and see which plates go on each side of the bar, in pounds or kilograms. Turn off the plates your gym is missing. Free, no sign up.">
+<meta property="og:image" content="https://lifttracker.ca/assets/img/og-plate-calculator.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@LiftTrackerApp">
+<link rel="preload" href="/assets/fonts/nunito-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/tools.css">
+<script>document.documentElement.classList.add('js');</script>
+<script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/tools.js" defer></script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Lift Tracker",
+      "item": "https://lifttracker.ca/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Plate calculator",
+      "item": "https://lifttracker.ca/plate-calculator/"
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- =======================================================================
+     Header (shared: keep in sync with the other pages)
+     ======================================================================= -->
+<header class="nav" data-theme="dark">
+  <div class="nav__inner">
+    <a class="brand" href="/" aria-label="Lift Tracker home">
+      <picture><source type="image/webp" srcset="/assets/img/icon-dark-64.webp"><img src="/assets/img/icon-dark-64.png" width="30" height="30" alt=""></picture>
+      <span>Lift Tracker</span>
+    </a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="/#gym">Features</a>
+      <a href="/#library">Exercises</a>
+      <a href="/#pricing">Pricing</a>
+      <a href="/#tools">Free tools</a>
+      <a href="/#faq">FAQ</a>
+      <a href="/support.html">Support</a>
+    </nav>
+    <a class="btn btn--sm" href="https://apps.apple.com/ca/app/lift-tracker-gym-workout-log/id6761788196">Download</a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Open menu"><span></span><span></span></button>
+  </div>
+  <div class="menu" id="menu">
+    <nav aria-label="Mobile">
+      <a class="menu__link" href="/#gym" style="--i:0">Features</a>
+      <a class="menu__link" href="/#library" style="--i:1">Exercises</a>
+      <a class="menu__link" href="/#pricing" style="--i:2">Pricing</a>
+      <a class="menu__link" href="/#tools" style="--i:3">Free tools</a>
+      <a class="menu__link" href="/#faq" style="--i:4">FAQ</a>
+      <a class="menu__link" href="/support.html" style="--i:5">Support</a>
+    </nav>
+    <div class="menu__foot">
+      <a class="badge" href="https://apps.apple.com/ca/app/lift-tracker-gym-workout-log/id6761788196"><img src="/assets/img/app-store-badge-white.svg" width="150" height="50" alt="Download on the App Store"></a>
+      <p>Free for 14 days. iPhone with iOS 26 or later.</p>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="page-hero tool-hero" data-nav="dark" aria-labelledby="page-title">
+    <div class="wrap">
+      <h1 class="h1 h1--page" id="page-title">Barbell plate calculator</h1>
+      <p class="lead">Type in the weight. See what goes on each side.</p>
+      <form class="tool" id="plate-tool" autocomplete="off">
+        <div class="tool__in">
+          <div><label class="flabel" for="w">Total weight, bar included</label><div class="numbox"><button type="button" data-step="-1" data-for="#w" aria-label="Less">−</button><div class="numbox__mid"><input id="w" type="number" inputmode="decimal" min="0" max="1200" step="any" value="225"><span data-unit>lb</span></div><button type="button" data-step="1" data-for="#w" aria-label="More">+</button></div></div>
+          <fieldset><legend>Units</legend><div class="opts"><label class="opt"><input type="radio" name="unit" value="lb" checked><span>lb</span></label><label class="opt"><input type="radio" name="unit" value="kg"><span>kg</span></label></div></fieldset>
+          <fieldset><legend>Bar</legend><div class="opts" data-bars><label class="opt"><input type="radio" name="bar" value="45" checked><span>45 lb</span></label><label class="opt"><input type="radio" name="bar" value="35"><span>35 lb</span></label><label class="opt"><input type="radio" name="bar" value="15"><span>15 lb</span></label></div></fieldset>
+          <fieldset><legend>Plates your gym has (tap to turn off)</legend><div class="opts" data-plates><label class="opt"><input type="checkbox" name="plate" value="55"><span>55</span></label><label class="opt"><input type="checkbox" name="plate" value="45" checked><span>45</span></label><label class="opt"><input type="checkbox" name="plate" value="35" checked><span>35</span></label><label class="opt"><input type="checkbox" name="plate" value="25" checked><span>25</span></label><label class="opt"><input type="checkbox" name="plate" value="10" checked><span>10</span></label><label class="opt"><input type="checkbox" name="plate" value="5" checked><span>5</span></label><label class="opt"><input type="checkbox" name="plate" value="2.5" checked><span>2.5</span></label></div></fieldset>
+        </div>
+        <div class="tool__out">
+          <div aria-live="polite" aria-atomic="true">
+            <p class="answer__label">On the bar</p>
+            <p class="answer"><span data-total>225 lb</span><small data-other>102.1 kg</small></p>
+            <p class="answer__note" data-note></p>
+          </div>
+          <div class="barbell" aria-hidden="true"><div class="stack" data-stack><i class="pl" data-k="lb45">45</i><i class="pl" data-k="lb45">45</i></div></div>
+          <p class="answer__side"><span>Each side</span><b data-side>2 × 45</b></p>
+          <div class="tool__act"><button class="btn btn--ink" type="button" data-share>Copy link to this load</button></div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="page-body day" data-nav="light">
+    <div class="wrap wrap--narrow tool-body">
+      <div class="sgroup">
+        <h2>Common weights and their plates</h2>
+        <p>Plates are listed for one side, heaviest first. Tap a weight to load it above.</p>
+        <div class="two"><table class="tbl"><caption>45 lb bar</caption><thead><tr><th scope="col">Total</th><th scope="col">Each side</th></tr></thead><tbody><tr><th scope="row"><button type="button" data-try="95" data-unit="lb">95 lb</button></th><td>25</td></tr><tr><th scope="row"><button type="button" data-try="115" data-unit="lb">115 lb</button></th><td>35</td></tr><tr><th scope="row"><button type="button" data-try="135" data-unit="lb">135 lb</button></th><td>45</td></tr><tr><th scope="row"><button type="button" data-try="155" data-unit="lb">155 lb</button></th><td>45 + 10</td></tr><tr><th scope="row"><button type="button" data-try="185" data-unit="lb">185 lb</button></th><td>45 + 25</td></tr><tr><th scope="row"><button type="button" data-try="205" data-unit="lb">205 lb</button></th><td>45 + 35</td></tr><tr><th scope="row"><button type="button" data-try="225" data-unit="lb">225 lb</button></th><td>45 + 45</td></tr><tr><th scope="row"><button type="button" data-try="245" data-unit="lb">245 lb</button></th><td>45 + 45 + 10</td></tr><tr><th scope="row"><button type="button" data-try="275" data-unit="lb">275 lb</button></th><td>45 + 45 + 25</td></tr><tr><th scope="row"><button type="button" data-try="315" data-unit="lb">315 lb</button></th><td>45 + 45 + 45</td></tr><tr><th scope="row"><button type="button" data-try="365" data-unit="lb">365 lb</button></th><td>45 + 45 + 45 + 25</td></tr><tr><th scope="row"><button type="button" data-try="405" data-unit="lb">405 lb</button></th><td>45 + 45 + 45 + 45</td></tr></tbody></table><table class="tbl"><caption>20 kg bar</caption><thead><tr><th scope="col">Total</th><th scope="col">Each side</th></tr></thead><tbody><tr><th scope="row"><button type="button" data-try="40" data-unit="kg">40 kg</button></th><td>10</td></tr><tr><th scope="row"><button type="button" data-try="50" data-unit="kg">50 kg</button></th><td>15</td></tr><tr><th scope="row"><button type="button" data-try="60" data-unit="kg">60 kg</button></th><td>20</td></tr><tr><th scope="row"><button type="button" data-try="70" data-unit="kg">70 kg</button></th><td>25</td></tr><tr><th scope="row"><button type="button" data-try="80" data-unit="kg">80 kg</button></th><td>25 + 5</td></tr><tr><th scope="row"><button type="button" data-try="90" data-unit="kg">90 kg</button></th><td>25 + 10</td></tr><tr><th scope="row"><button type="button" data-try="100" data-unit="kg">100 kg</button></th><td>25 + 15</td></tr><tr><th scope="row"><button type="button" data-try="120" data-unit="kg">120 kg</button></th><td>25 + 25</td></tr><tr><th scope="row"><button type="button" data-try="140" data-unit="kg">140 kg</button></th><td>25 + 25 + 10</td></tr><tr><th scope="row"><button type="button" data-try="160" data-unit="kg">160 kg</button></th><td>25 + 25 + 20</td></tr><tr><th scope="row"><button type="button" data-try="180" data-unit="kg">180 kg</button></th><td>25 + 25 + 25 + 5</td></tr><tr><th scope="row"><button type="button" data-try="200" data-unit="kg">200 kg</button></th><td>25 + 25 + 25 + 15</td></tr></tbody></table></div>
+      </div>
+      <div class="sgroup">
+        <h2>How to work it out yourself</h2>
+        <p>Take the weight you want, subtract the bar, then divide by two. That's what each side needs.</p>
+        <p>For 185 lb on a 45 lb bar: 185 minus 45 is 140, and half of that is 70. So each side gets a 45 and a 25.</p>
+      </div>
+      <div class="contact getapp">
+        <div>
+          <h2>Know the number before you load it.</h2>
+          <p>Lift Tracker fills in the weight and reps from your last session, so you walk up to the bar knowing what to beat.</p>
+        </div>
+        <div class="getapp__get">
+          <a class="badge" href="https://apps.apple.com/ca/app/lift-tracker-gym-workout-log/id6761788196"><img src="/assets/img/app-store-badge-white.svg" width="150" height="50" alt="Download Lift Tracker on the App Store"></a>
+          <div class="qr"><img class="qr__code" src="/assets/img/qr-app-store.svg" width="96" height="96" alt="QR code that opens Lift Tracker on the App Store"><p>Scan with your iPhone camera.</p></div>
+        </div>
+        <p class="fine">Free for 14 days, then $3.99 a month or $39.99 a year (CAD). iPhone with iOS 26 or later.</p>
+      </div>
+      <div class="sgroup">
+        <h2>Good to know</h2>
+        <div class="faq__list">
+          <details class="qa"><summary>How much does a barbell weigh?<i aria-hidden="true"></i></summary><div class="qa__a"><p>A standard Olympic bar is 45 lb in most North American gyms, or 20 kg. The shorter women's Olympic bar is 15 kg, or about 33 lb, and many gyms call it a 35 lb bar. Training bars vary, so check the end of the bar or ask the front desk.</p></div></details>
+          <details class="qa"><summary>Does the total include the bar?<i aria-hidden="true"></i></summary><div class="qa__a"><p>Yes. When someone says they benched 135, they mean a 45 lb bar with a 45 lb plate on each side.</p></div></details>
+          <details class="qa"><summary>Is a 45 lb plate the same as a 20 kg plate?<i aria-hidden="true"></i></summary><div class="qa__a"><p>Close, but no. A 20 kg plate is about 44.1 lb, and a 45 lb plate is about 20.4 kg. The gap grows as you add plates, so stick to one kind when you can.</p></div></details>
+          <details class="qa"><summary>What if my gym doesn't have a plate?<i aria-hidden="true"></i></summary><div class="qa__a"><p>Tap that plate to turn it off. The calculator uses the plates that are left, and if the exact weight isn't possible it shows the closest one below and the next one up.</p></div></details>
+          <details class="qa"><summary>Do collars count?<i aria-hidden="true"></i></summary><div class="qa__a"><p>Spring clips weigh so little that most people ignore them. Competition collars are 2.5 kg each, so count those.</p></div></details>
+        </div>
+      </div>
+      <div class="sgroup">
+        <h2>More free tools</h2>
+        <div class="tools tools--two">
+      <a class="toolcard" href="/one-rep-max-calculator/"><svg viewBox="0 0 220 72" aria-hidden="true" preserveAspectRatio="xMinYMid meet"><rect x="0" y="50" width="22" height="22" rx="6" fill="#8DB9DF"/><rect x="30" y="42" width="22" height="30" rx="6" fill="#70A4CE"/><rect x="60" y="33" width="22" height="39" rx="6" fill="#4F7DA3"/><rect x="90" y="24" width="22" height="48" rx="6" fill="#3D6586"/><rect x="120" y="13" width="22" height="59" rx="6" fill="#294F71"/><rect x="150" y="0" width="22" height="72" rx="6" fill="#FFD133"/></svg><b>One rep max calculator</b><span>Turn a set you already did into an estimated max and training weights.</span><i>Find your max</i></a>
+      <a class="toolcard" href="/beginner-gym-routine/"><svg viewBox="0 0 220 72" aria-hidden="true" preserveAspectRatio="xMinYMid meet"><rect x="0" width="24" y="18" height="36" rx="8" fill="#3D6586"/><text x="12" y="42" text-anchor="middle" font-size="16" font-weight="700" fill="#fff" font-family="ui-rounded, Nunito Variable, sans-serif">A</text><rect x="30" width="24" y="18" height="36" rx="8" fill="#D8DEE4"/><rect x="60" width="24" y="18" height="36" rx="8" fill="#142B3C"/><text x="72" y="42" text-anchor="middle" font-size="16" font-weight="700" fill="#fff" font-family="ui-rounded, Nunito Variable, sans-serif">B</text><rect x="90" width="24" y="18" height="36" rx="8" fill="#D8DEE4"/><rect x="120" width="24" y="18" height="36" rx="8" fill="#3D6586"/><text x="132" y="42" text-anchor="middle" font-size="16" font-weight="700" fill="#fff" font-family="ui-rounded, Nunito Variable, sans-serif">A</text><rect x="150" width="24" y="18" height="36" rx="8" fill="#D8DEE4"/><rect x="180" width="24" y="18" height="36" rx="8" fill="#D8DEE4"/></svg><b>Beginner gym routine</b><span>Two simple full body workouts, plus a log sheet you can print.</span><i>Get the routine</i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- =======================================================================
+     Footer (shared: keep in sync with the other pages)
+     ======================================================================= -->
+<footer class="footer" data-nav="dark">
+  <div class="wrap">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a class="brand" href="/"><picture><source type="image/webp" srcset="/assets/img/icon-dark-64.webp"><img src="/assets/img/icon-dark-64.png" width="30" height="30" alt=""></picture><span>Lift Tracker</span></a>
+        <p>Simple lifting. Serious results.</p>
+        <a class="badge" href="https://apps.apple.com/ca/app/lift-tracker-gym-workout-log/id6761788196"><img src="/assets/img/app-store-badge-white.svg" width="132" height="44" alt="Download on the App Store"></a>
+      </div>
+      <nav aria-labelledby="f-product"><h2 id="f-product">Product</h2><ul><li><a href="/#gym">Features</a></li><li><a href="/#library">Exercise library</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/#faq">FAQ</a></li></ul></nav>
+      <nav aria-labelledby="f-tools"><h2 id="f-tools">Free tools</h2><ul><li><a href="/plate-calculator/">Plate calculator</a></li><li><a href="/one-rep-max-calculator/">One rep max calculator</a></li><li><a href="/beginner-gym-routine/">Beginner gym routine</a></li></ul></nav>
+      <nav aria-labelledby="f-help"><h2 id="f-help">Help</h2><ul><li><a href="/support.html">Support</a></li><li><a href="mailto:hello@lifttracker.ca">hello@lifttracker.ca</a></li></ul></nav>
+      <nav aria-labelledby="f-legal"><h2 id="f-legal">Legal</h2><ul><li><a href="/privacy.html">Privacy Policy</a></li><li><a href="/terms.html">Terms of Use</a></li></ul></nav>
+      <nav aria-labelledby="f-follow" class="footer__social"><h2 id="f-follow">Follow</h2><ul>
+        <li><a href="https://instagram.com/LiftTrackerApp" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>Instagram</a></li>
+        <li><a href="https://x.com/LiftTrackerApp" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.3L5.3 21H2.2l7.2-8.3L2 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg>X</a></li>
+      </ul></nav>
+    </div>
+    <div class="footer__bottom">
+      <p>© 2026 Seth Technologies</p>
+      <p>Made in Ontario, Canada</p>
+      <p class="footer__legal">Apple, the Apple logo and iPhone are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
