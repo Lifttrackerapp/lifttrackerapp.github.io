@@ -72,7 +72,7 @@
     <div class="wrap wrap--narrow">
       <p class="kicker">Legal</p>
       <h1 class="h1 h1--page" id="page-title">Privacy Policy</h1>
-      <p class="page-hero__meta">Last updated: October 2026</p>
+      <p class="page-hero__meta">Last updated: December 2026</p>
     </div>
   </section>
 
@@ -104,9 +104,12 @@
       <h2 id="collect">Information We Collect</h2>
       <p>We collect only what is necessary to provide the app's core functionality:</p>
       <ul>
-        <li><strong>Workout data:</strong> exercises, sets, reps, weights, and session duration you log within the app. This data is stored locally on your device using Apple's SwiftData framework.</li>
-        <li><strong>Location data:</strong> only when you record an outdoor run or ride with GPS. Location is used solely to map your route and calculate distance and pace. Recording continues while your screen is locked until you end the session, and your route is saved with the workout on your device. We do not store or transmit your location data to any server.</li>
-        <li><strong>Health data:</strong> if you grant permission, Lift Tracker saves your completed workouts, active calories, and distance to Apple Health. It reads your heart rate from Apple Health to show it live during cardio, and asks for permission to read your resting heart rate. Health data is never sent to us.</li>
+        <li><strong>Workout data:</strong> exercises, sets, reps, weights, effort scores, and session duration you log within the app. This data is stored locally on your device using Apple's SwiftData framework.</li>
+        <li><strong>Location data, for GPS cardio:</strong> when you record an outdoor run or ride with GPS, location is used to map your route and calculate distance and pace. Recording continues while your screen is locked until you end the session, and your route is saved with the workout on your device.</li>
+        <li><strong>Location data, for gym arrival reminders:</strong> this feature is off until you turn it on. While it is on, Lift Tracker learns where your gym is from where your workouts start, so it can remind you to train when you arrive. The Smart option asks for location access all the time, so it can work when the app is closed. The Standard option asks for access only while you use the app. The places your workouts start and your gym's location are kept on your device, and Forget gym deletes them. We do not store or transmit any of your location data to any server.</li>
+        <li><strong>Health data we save to Apple Health:</strong> if you grant permission, Lift Tracker saves your completed workouts, GPS routes, estimated active calories, distance, and the effort score you give a workout.</li>
+        <li><strong>Health data we read from Apple Health:</strong> if you grant permission, Lift Tracker reads your heart rate to show it during cardio, your date of birth to work out heart rate zones, your active calories, flights climbed, and resting heart rate, and workouts recorded by Apple Watch and other apps so the same session isn't counted twice. Some of this is stored with your workout on your device, such as your average heart rate for the session. Health data is never sent to us, and we do not use it for advertising.</li>
+        <li><strong>Sleep and heart data, for Recovery:</strong> in version 1.5 and later, if you choose to show sleep and heart data, Lift Tracker also reads your sleep and heart rate variability from Apple Health, and shows them with your resting heart rate. These sleep, heart rate variability, and resting heart rate readings are shown to you only on your iPhone. Lift Tracker does not save its own copy, share them, or send them to us.</li>
         <li><strong>Text, photos, and files you choose:</strong> text you paste, photos you pick, and files you import are read on your device to build a workout or to read a cardio machine's display. This content is not uploaded to us.</li>
         <li><strong>Crash reports:</strong> Lift Tracker does not include analytics or tracking code. If you have chosen to share analytics with app developers in your iPhone's settings, Apple may share anonymous crash reports with us. These cannot be used to identify you personally.</li>
       </ul>
@@ -116,6 +119,8 @@
         <li>To provide and improve the app's functionality</li>
         <li>To save your workout history locally on your device</li>
         <li>To sync completed workouts to Apple Health, with your permission</li>
+        <li>To show your sleep, heart rate variability, and resting heart rate in Recovery, if you choose to</li>
+        <li>To remind you to train when you arrive at your gym, if you turn that on</li>
         <li>To send notifications you have opted into, such as rest timer alerts, workout reminders, and weekly summaries</li>
       </ul>
 
@@ -124,7 +129,7 @@
 
       <h2 id="storage">Data Storage</h2>
       <p>Your workout data is stored locally on your device and is not transmitted to our servers. We do not operate a backend database of user workout data.</p>
-      <p>If you back up your iPhone with iCloud or a computer, your Lift Tracker data is included in that backup. We have no access to your backups. If you delete the app, all locally stored data is permanently removed from your device.</p>
+      <p>If you back up your iPhone with iCloud or a computer, your Lift Tracker data, including your saved routes and gym location, is included in that backup. We have no access to your backups. If you delete the app, all locally stored data is permanently removed from your device.</p>
 
       <h2 id="payments">Subscriptions and Payments</h2>
       <p>Subscriptions are sold and processed by Apple through the App Store. We never see or store your payment details. The app checks whether your subscription is active using Apple's StoreKit framework on your device. Apple provides us with standard sales reports that do not identify you.</p>
@@ -132,8 +137,8 @@
       <h2 id="services">Apple Services We Use</h2>
       <p>The app uses the following Apple frameworks and services:</p>
       <ul>
-        <li><strong>Apple HealthKit:</strong> to save workouts and read heart rate, with your permission</li>
-        <li><strong>Apple Core Location:</strong> to record GPS routes during outdoor runs and rides</li>
+        <li><strong>Apple HealthKit:</strong> to save workouts and to read the health data listed above, with your permission</li>
+        <li><strong>Apple Core Location:</strong> to record GPS routes during outdoor runs and rides, and for gym arrival reminders if you turn them on</li>
         <li><strong>Apple MapKit:</strong> to show your route on a map</li>
         <li><strong>Apple Photos and Vision:</strong> to read the photos and files you choose, on your device</li>
         <li><strong>Apple Foundation Models:</strong> for workout import, swap suggestions, and summaries on supported iPhones, on your device</li>
